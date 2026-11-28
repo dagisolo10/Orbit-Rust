@@ -1,3 +1,0 @@
-[workspace]
-members = ["orbit-core", "orbit-app"]
-resolver = "3"
