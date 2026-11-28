@@ -1,14 +1,27 @@
-use orbit_core::{types, utils, walk};
-use std::path;
+use orbit_core::{ScanResult, partition, types, utils, walk};
+use std::path::Path;
 
 fn main() {
     let root_dir = utils::get_root_directory(&["Projects"]);
 
     let config = types::ScanConfig {
-        languages: vec![types::Language::Rust, types::Language::JavaScript],
+        languages: vec![types::Language::Rust],
     };
 
-    let lang_markers = utils::get_language_marker(&config);
+    let mut scan_result = ScanResult::default();
 
-    println!("{:#?}", walk(path::Path::new(&root_dir), &lang_markers),);
+    walk(
+        Path::new(&root_dir),
+        &utils::get_language_marker(&config),
+        &mut scan_result,
+    );
+
+    partition(&mut scan_result);
+
+    for (_ath, package) in scan_result.projects {
+        println!("{:?}", package);
+    }
+    for (_ath, workspaces) in scan_result.workspaces {
+        println!("{:#?}", workspaces);
+    }
 }
