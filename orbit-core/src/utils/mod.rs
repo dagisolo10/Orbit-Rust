@@ -13,10 +13,6 @@ pub fn get_language_marker(config: &ScanConfig) -> Vec<&str> {
     markers
 }
 
-pub fn get_root_directory(joins: &[&str]) -> String {
-    env::home_dir()
-        .map(|home| home.join(joins.join("/")))
-        .unwrap()
-        .to_string_lossy()
-        .into_owned()
+pub fn get_root_directory(joins: &[&str]) -> Option<String> {
+    env::home_dir().map(|home| home.join(joins.join("/")).to_string_lossy().into_owned())
 }

@@ -2,7 +2,10 @@ use orbit_core::{ScanResult, partition, types, utils, walk};
 use std::path::Path;
 
 fn main() {
-    let root_dir = utils::get_root_directory(&["Projects"]);
+    let Some(root_dir) = utils::get_root_directory(&["Projects"]) else {
+        eprintln!("Could not determine home directory. Please provide a scan root.");
+        return;
+    };
 
     let config = types::ScanConfig {
         languages: vec![types::Language::Rust],
