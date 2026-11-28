@@ -1,0 +1,15 @@
+pub const SKIP_NAMES: &[&str] = &[
+    "courses",
+    ".Git Clones",
+    "out",
+    "dist",
+    ".git",
+    ".expo",
+    ".next",
+    "target",
+    ".turbo",
+    ".fallow",
+    ".vscode",
+    ".cursor",
+    "node_modules",
+];
